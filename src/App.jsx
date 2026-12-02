@@ -19,7 +19,7 @@ export default function App(){
  useEffect(()=>{ if(!supabase){setLoading(false);return;} let alive=true;
   const load=async()=>{setLoading(true);setError('');const [cats,listing,sess]=await Promise.all([
    supabase.from('rubriques').select('code,nom,ordre').eq('actif',true).order('ordre'),
-   supabase.from('offres').select('id,rubrique,titre,description,prix,devise,ville,commune,quartier,created_at,pro_id,offre_photos(chemin_filigrane,chemin_original,ordre),profiles:pro_id(prenom,nom)').eq('statut','publiee').order('created_at',{ascending:false}).limit(60),
+   supabase.from('offres').select('id,rubrique,titre,description,prix,devise,ville,commune,quartier,created_at,pro_id,offre_photos(chemin_filigrane,chemin_original,ordre)').eq('statut','publiee').order('created_at',{ascending:false}).limit(60),
    supabase.auth.getSession()
   ]);
   if(!alive)return;
