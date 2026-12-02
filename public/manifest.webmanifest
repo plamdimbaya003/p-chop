@@ -1,0 +1,22 @@
+{
+  "id": "/",
+  "name": "P-CHOP",
+  "short_name": "P-CHOP",
+  "description": "Plateforme multisectorielle de mise en relation en RDC.",
+  "lang": "fr-CD",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0A2A66",
+  "theme_color": "#0A2A66",
+  "categories": ["business", "shopping", "social"],
+  "icons": [
+    {
+      "src": "/p-chop-logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
