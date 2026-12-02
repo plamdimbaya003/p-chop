@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   android:
@@ -55,3 +55,19 @@ jobs:
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
+
+      - name: Publish public test download
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: p-chop-android-test
+          name: P-CHOP Android - version de test
+          target_commitish: main
+          prerelease: true
+          make_latest: false
+          files: android/app/build/outputs/apk/debug/app-debug.apk
+          body: |
+            Version de test Android de P-CHOP.
+            Cette version nécessite une connexion Internet et charge le service P-CHOP hébergé en ligne.
+            Il s'agit d'un APK debug de test, pas encore de la version signée pour Google Play.
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
