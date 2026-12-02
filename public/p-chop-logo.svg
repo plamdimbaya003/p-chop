@@ -1,1 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 98"><image width="96" height="98" href="data:image/jpeg;base64,`+b64+`"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-labelledby="title desc">
+<title id="title">P-CHOP</title><desc id="desc">Maison dorée entourant la lettre P blanche sur fond bleu nuit, avec le nom P-CHOP.</desc>
+<defs><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFE7A1"/><stop offset="1" stop-color="#B9872F"/></linearGradient><linearGradient id="navy" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#123B60"/><stop offset="1" stop-color="#06172C"/></linearGradient></defs>
+<rect width="1024" height="1024" rx="96" fill="url(#navy)"/>
+<path d="M185 360 512 145 839 360H755V660H553V604H700V348H765L512 184 259 348H324V660L270 710V360Z" fill="url(#gold)"/>
+<path d="M377 342h135c103 0 155 48 155 132 0 83-55 132-154 132h-27v-51h25c61 0 91-28 91-81 0-54-29-82-91-82H419v255c0 35 14 50 48 53v27H359v-27c28-4 39-18 39-53V396c0-19-6-31-21-37z" fill="#fff"/>
+<g fill="url(#gold)"><rect x="482" y="405" width="28" height="28"/><rect x="520" y="405" width="28" height="28"/><rect x="482" y="443" width="28" height="28"/><rect x="520" y="443" width="28" height="28"/></g>
+<text x="512" y="866" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="142" letter-spacing="7" fill="#fff">P-CHOP</text></svg>
