@@ -1,0 +1,12 @@
+{
+  "appId": "com.pchop.app",
+  "appName": "P-CHOP",
+  "webDir": "dist",
+  "server": {
+    "url": "https://p-chop.netlify.app",
+    "cleartext": false
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}
