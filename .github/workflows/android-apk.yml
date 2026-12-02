@@ -1,53 +1,64 @@
 name: Android APK
-
 on:
   push:
-    branches: [main]
+    branches: [main, "fix/**"]
     paths:
       - "capacitor.config.json"
+      - "public/**"
+      - "assets/**"
       - ".github/workflows/android-apk.yml"
   workflow_dispatch:
-
+    inputs:
+      source_branch:
+        description: "Branche à compiler"
+        required: false
+        default: "fix/p-chop-logo-and-android-assets"
 permissions:
   contents: write
-
 jobs:
   android:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-
+        with:
+          ref: ${{ github.event.inputs.source_branch || github.ref }}
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
-
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: "21"
-
       - name: Install web dependencies
         run: npm install --no-audit --no-fund
-
+      - name: Install Capacitor and asset tools
+        run: npm install --no-save @capacitor/core@7 @capacitor/android@7 @capacitor/cli@7 @capacitor/assets@3 sharp --no-audit --no-fund
+      - name: Generate PNG brand assets
+        run: |
+          mkdir -p public assets
+          node --input-type=module <<'NODE'
+          import sharp from 'sharp';
+          await sharp('public/p-chop-logo.svg').png().toFile('public/pwa-512x512.png');
+          await sharp('public/p-chop-icon.svg').resize(192,192).png().toFile('public/pwa-192x192.png');
+          await sharp('public/p-chop-icon.svg').resize(512,512).png().toFile('public/pwa-512x512.png.tmp.png');
+          await sharp('public/p-chop-icon.svg').resize(1024,1024).png().toFile('assets/icon-only.png');
+          await sharp('public/p-chop-icon.svg').resize(2732,2732,{fit:'contain',background:'#06172C'}).png().toFile('assets/splash.png');
+          NODE
+          mv public/pwa-512x512.png.tmp.png public/pwa-512x512.png
       - name: Build P-CHOP web app
         run: npm run build
-
-      - name: Install Capacitor Android tools
-        run: npm install --no-save @capacitor/core@7 @capacitor/android@7 @capacitor/cli@7 --no-audit --no-fund
-
       - name: Generate Android project
         run: npx cap add android
-
+      - name: Generate native Android icons
+        run: npx capacitor-assets generate --android
       - name: Sync Android project
         run: npx cap sync android
-
       - name: Build debug APK
         working-directory: android
         run: ./gradlew assembleDebug
-
       - name: Publish APK artifact
         uses: actions/upload-artifact@v4
         with:
@@ -55,19 +66,3 @@ jobs:
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
-
-      - name: Publish public test download
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: p-chop-android-test
-          name: P-CHOP Android - version de test
-          target_commitish: main
-          prerelease: true
-          make_latest: false
-          files: android/app/build/outputs/apk/debug/app-debug.apk
-          body: |
-            Version de test Android de P-CHOP.
-            Cette version nécessite une connexion Internet et charge le service P-CHOP hébergé en ligne.
-            Il s'agit d'un APK debug de test, pas encore de la version signée pour Google Play.
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
