@@ -13,13 +13,15 @@ Plateforme multisectorielle de mise en relation entre clients et professionnels 
 3. Set `VITE_SUPABASE_URL` and the Supabase publishable (or legacy anon) key. Never use the `service_role` key in a browser.
 4. Run `npm install`, then `npm run dev`.
 
-## Current implementation
-- Responsive shell using P-CHOP's specified palette.
-- Client/professional account choice and email/password authentication.
-- Live category and published-offer reads from the existing Supabase project.
-- Honest empty states; no sample listings, users, or fake reviews.
+## Fonctions présentes
+- Interface responsive et palette de marque.
+- Choix Client / Professionnel et authentification e-mail.
+- Rubriques et offres publiées chargées depuis Supabase.
+- Recherche par mots-clés et lieu saisi librement.
+- Favoris Kitoko et formulaire de soumission d'offre en attente de modération.
+- États vides honnêtes, sans données de démonstration inventées.
 
-## Remaining implementation
-Professional verification and six-step publishing, listing details and signed images, realtime messaging, Kitoko/Kitunga persistence, reviews/ranking, assistant bot, moderation/admin, watermark Edge Function, native mobile builds, and final QA.
+## À terminer et vérifier avant production
+Vérification professionnelle, dépôt de pièces, photos/stockage/filigrane, sous-catégories, messagerie Realtime, demandes, Kitunga, avis, classement, notifications, administration, assistant photo, applications Android/iOS et tests complets.
 
-The original brand logo must be added as the supplied asset, not recreated. OAuth providers, storage buckets, RLS policies, Edge Functions, and platform builds must be verified before release.
+Le logo original fourni doit être intégré tel quel. Les parcours d'authentification et les permissions RLS doivent être testés sur les comptes réels avant mise en production.
