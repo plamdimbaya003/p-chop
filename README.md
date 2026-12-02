@@ -21,7 +21,10 @@ Plateforme multisectorielle de mise en relation entre clients et professionnels 
 - Contrôle de validation du compte professionnel avant publication.
 - Soumission d'offres en attente de modération.
 - Favoris Kitoko et panier Kitunga.
-- Demandes clients, conversations et messages texte.
+- Demandes clients et demandes reçues par les professionnels, conversations et messages texte.
+- Notifications personnelles automatiques pour les nouvelles demandes et les nouveaux messages.
+- Avis limités aux utilisateurs ayant déjà échangé avec le professionnel.
+- Espace de modération pour les comptes professionnels et les offres (personnel autorisé uniquement).
 - États vides explicites, sans annonces ou avis fictifs.
 
 ## Sécurité intégrée
