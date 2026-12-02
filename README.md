@@ -3,25 +3,45 @@
 Plateforme multisectorielle de mise en relation entre clients et professionnels en RDC.
 
 ## Stack
-- React 19 + Vite
-- Supabase Auth, PostgreSQL, Storage and Realtime
-- Responsive web foundation for mobile and desktop
+- React 19 + Vite 6
+- Supabase Auth, PostgreSQL, Row Level Security et Storage
+- Progressive Web App responsive, pensée mobile-first pour Android, iOS et PC
 
-## Local setup
-1. Install Node.js 20 or later.
-2. Copy `.env.example` to `.env.local`.
-3. Set `VITE_SUPABASE_URL` and the Supabase publishable (or legacy anon) key. Never use the `service_role` key in a browser.
-4. Run `npm install`, then `npm run dev`.
+## Configuration locale
+1. Installer Node.js 20 ou plus récent.
+2. Copier `.env.example` vers `.env.local`.
+3. Renseigner `VITE_SUPABASE_URL` et la clé publishable (ou anon historique).
+4. Ne jamais placer une clé `service_role` dans le navigateur ou dans Git.
+5. Exécuter `npm install`, puis `npm run dev`.
 
-## Fonctions présentes
-- Interface responsive et palette de marque.
-- Choix Client / Professionnel et authentification e-mail.
-- Rubriques et offres publiées chargées depuis Supabase.
-- Recherche par mots-clés et lieu saisi librement.
-- Favoris Kitoko et formulaire de soumission d'offre en attente de modération.
-- États vides honnêtes, sans données de démonstration inventées.
+## Fonctions actuellement présentes dans l'interface
+- Rubriques, recherche et offres publiées depuis Supabase.
+- Inscription et connexion par e-mail, confirmation d'adresse selon la configuration Supabase, connexion Google.
+- Séparation de l'accès client et professionnel.
+- Contrôle de validation du compte professionnel avant publication.
+- Soumission d'offres en attente de modération.
+- Favoris Kitoko et panier Kitunga.
+- Demandes clients, conversations et messages texte.
+- États vides explicites, sans annonces ou avis fictifs.
 
-## À terminer et vérifier avant production
-Vérification professionnelle, dépôt de pièces, photos/stockage/filigrane, sous-catégories, messagerie Realtime, demandes, Kitunga, avis, classement, notifications, administration, assistant photo, applications Android/iOS et tests complets.
+## Sécurité intégrée
+- RLS sur les tables métier et contrôle d'accès des participants.
+- Demandes limitées aux offres publiées; conversations liées à une demande existante.
+- Index uniques anti-doublons et messages texte limités à 2 000 caractères.
+- Fonction staff déplacée dans le schéma privé, non exposé par défaut à l'API.
+- Buckets publics/privés séparés et limites de taille/MIME.
+- Les images originales ne sont plus chargées dans les cartes publiques; seules les versions filigranées sont prévues.
+- En-têtes CSP, HSTS, anti-framing, anti-MIME-sniffing et politique de référent sur les hébergements compatibles Netlify.
+- Git ignore les secrets locaux et les artefacts de build.
+- GitHub Actions: compilation, audit npm et CodeQL; Dependabot surveille les dépendances.
 
-Le logo original fourni doit être intégré tel quel. Les parcours d'authentification et les permissions RLS doivent être testés sur les comptes réels avant mise en production.
+Consulter [docs/SECURITY.md](docs/SECURITY.md) pour la liste de vérification avant production.
+
+## À finaliser avant ouverture au public
+- Parcours complet de téléversement, traitement et filigrane des photos.
+- Vérification professionnelle, dépôt de pièces et outils d'administration.
+- Avis, classement, notifications, assistant photo et fonctions de modération.
+- Tests fonctionnels avec comptes client/pro/staff, tests mobiles et revue de sécurité indépendante.
+- Publication native Android/iOS si une PWA ne suffit pas.
+
+Les en-têtes `public/_headers` nécessitent un hébergeur compatible. Les permissions Supabase et les parcours doivent être testés avec de vrais comptes avant la mise en production.
