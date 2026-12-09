@@ -57,7 +57,7 @@ jobs:
           retention-days: 14
 
       - name: Publish public test download
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: p-chop-android-test
           name: P-CHOP Android - version de test
